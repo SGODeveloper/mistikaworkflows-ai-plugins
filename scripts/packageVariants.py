@@ -11,9 +11,10 @@ variant of the package, built by scripts/buildPackages.py:
 - openai: the OpenAI plugin directory (ChatGPT and Codex). Its guidelines do
   not allow advertising pricing, subscriptions, free trials, discounts or
   promotions, linking to checkout, plans or upgrade pages, or displaying
-  subscription plans. Its package leaves out the free evaluation and the
-  plans page: for licenses it points to the Mistika Workflows page, the same
-  page as the websiteURL of the listing. Its review also flags descriptions
+  subscription plans. Its package leaves out the free trial: for licenses
+  it points to the Workflows AI page, the same page as the websiteURL of the
+  listing. Its links carry the campaign of the plugin with ChatGPT as their
+  source, where the plugin folder has Claude. Its review also flags descriptions
   that reference another AI assistant, so the skill descriptions and the
   introduction of the README name no other assistant. Its package offers
   every feature of Mistika Workflows, the AI dubbing, voice and enhancement
@@ -28,9 +29,28 @@ from checkManifests import PORTABLE_MANIFEST, checkPortablePackage
 from forbiddenText import CforbiddenText
 from packageVariant import CpackageVariant
 from textReplacement import CtextReplacement
+from textSubstitution import CtextSubstitution
 
-# Where the OpenAI package sends the user for licenses.
-WORKFLOWS_PAGE_LINK = "[Mistika Workflows page](https://www.sgo.es/mistika-workflows/)"
+# Every link of the plugin to SGO's web goes to the Workflows AI page, where
+# Google Tag Manager keeps the campaign of the visit (the sgo_attribution
+# cookie) for the trial or the purchase that follows. The campaign is
+# marketing's: the app the link is read in (utm_source) and the place of the
+# plugin it is in (utm_content).
+WORKFLOWS_AI_PAGE = "https://www.sgo.es/workflows-ai/"
+CLAUDE_SOURCE = "claude"
+OPEN_AI_SOURCE = "chatgpt"
+
+
+def campaignUrl(source: str, content: str) -> str:
+    """The Workflows AI page with the campaign of the plugin, for one app
+    (source) and one place of the plugin (content)."""
+    return f"{WORKFLOWS_AI_PAGE}?utm_source={source}&utm_medium=plugin&utm_campaign=workflows_ai_plugin&utm_content={content}"
+
+
+def pageLink(source: str, content: str) -> str:
+    """A Markdown link to the Workflows AI page, as campaignUrl."""
+    return f"[Workflows AI page]({campaignUrl(source, content)})"
+
 
 # Text that the OpenAI guidelines do not allow, or that points to the plans
 # page; the build fails when any of it is left in the package.
@@ -47,6 +67,8 @@ OPEN_AI_FORBIDDEN_TEXT = CforbiddenText(
         r"\b(buy|purchase|checkout)\b",
         r"workflows-creator-plans|\bplans page\b",
         r"[$€£]\s?\d",  # prices in dollars, euros or pounds
+        r"accounts\.sgo\.es",  # the account portal, where the trial starts
+        rf"utm_source={CLAUDE_SOURCE}\b",  # a link counted as Claude's
     ),
     scope="the openai package",
     fix="reword it or add a replacement in scripts/packageVariants.py",
@@ -58,54 +80,45 @@ README = "README.md"
 NOTICE = "NOTICE"
 MANIFEST = PORTABLE_MANIFEST.as_posix()
 
-# The free evaluation and the plans page give way to the Mistika Workflows page.
+# The free trial gives way to the Workflows AI page.
 OPEN_AI_LICENSING = (
     CtextReplacement(
         GET_STARTED,
-        "step by step, from the evaluation license to the installer for your system and the connection to Claude Desktop, Claude Code or Codex (tasks in the ChatGPT desktop app and the Codex CLI).",
+        "step by step, from the free trial license to the installer for your system and the connection to Claude Desktop, Claude Code or Codex (tasks in the ChatGPT desktop app and the Codex CLI).",
         "step by step, from the installer for your system to the connection to Codex (tasks in the ChatGPT desktop app and the Codex CLI) and the other AI apps on the computer.",
     ),
     CtextReplacement(
         GET_STARTED,
-        "First tell the user that Mistika Workflows needs a license, and that they get it on the [Workflows Creator plans page](https://www.sgo.es/workflows-creator-plans/):\n"
+        f"First tell the user that the Mistika Workflows tools need a Workflows AI license, and that they get it on the {pageLink(CLAUDE_SOURCE, 'install')}:\n"
         "\n"
-        "- **The 30-day evaluation is free**: free for the whole evaluation period, with no credit card or payment needed to get it. It is the way to start. On the page, the user chooses **30-Day Trial**, not the paid 30-day license.\n"
-        "- Subscriptions and licenses are on the same page. Do not quote prices or terms: send the user to the page.\n",
-        f"First tell the user that Mistika Workflows needs a license from SGO, which they activate in Mistika Workflows, and that the {WORKFLOWS_PAGE_LINK} explains how to get one. Do not quote prices or terms: send the user to the page.\n",
+        "- **The 30-day trial is free**, with no credit card or payment needed. It is the way to start: on the page the user selects **Start your free trial**, then signs in to their SGO account or creates one.\n"
+        "- Subscriptions are on the same page. Do not quote prices or terms: send the user to the page.\n"
+        "- A Workflows Creator license works too: users who already have one need nothing else.\n",
+        f"First tell the user that the Mistika Workflows tools need a Workflows AI license from SGO, which they activate in Mistika Workflows, and that the {pageLink(OPEN_AI_SOURCE, 'install')} explains how to get one; a Workflows Creator license works too. Do not quote prices or terms: send the user to the page.\n",
     ),
     CtextReplacement(
         GET_STARTED,
-        "give the user the installer link for their system and the plans page.",
-        "give the user the installer link for their system and the Mistika Workflows page.",
+        f"activates their Workflows AI license. If they do not have one yet, send them to the {pageLink(CLAUDE_SOURCE, 'activate')} for the free trial.",
+        f"activates their Workflows AI license. If they do not have one yet, send them to the {pageLink(OPEN_AI_SOURCE, 'activate')}.",
     ),
     CtextReplacement(
         GET_STARTED,
-        "activates the license they got on the [plans page](https://www.sgo.es/workflows-creator-plans/). If they do not have one yet, send them there for the free evaluation (**30-Day Trial**).",
-        f"activates their license. If they do not have one yet, send them to the {WORKFLOWS_PAGE_LINK}.",
-    ),
-    CtextReplacement(
-        GET_STARTED,
-        "or gets one from the [plans page](https://www.sgo.es/workflows-creator-plans/), where the evaluation is free.",
-        f"or finds how to get one on the {WORKFLOWS_PAGE_LINK}.",
-    ),
-    CtextReplacement(
-        GET_STARTED,
-        "For prices, terms and anything else, send the user to the plans page.",
-        "For prices, terms and anything else, send the user to the Mistika Workflows page.",
+        f"or gets one on the {pageLink(CLAUDE_SOURCE, 'no_license')}, where the trial is free.",
+        f"or finds how to get one on the {pageLink(OPEN_AI_SOURCE, 'no_license')}.",
     ),
     CtextReplacement(
         MEDIA_TASKS,
-        "getting a license; the 30-day evaluation is free and needs no credit card)",
-        "getting a license from SGO)",
+        "getting a Workflows AI license; the 30-day trial is free and needs no credit card)",
+        "getting a Workflows AI license from SGO)",
     ),
     CtextReplacement(
         README,
-        "the assistant helps you install it and get a license on the [Workflows Creator plans page](https://www.sgo.es/workflows-creator-plans/): the 30-day evaluation is free, includes every feature and needs no credit card.",
-        f"the assistant helps you install it. Mistika Workflows needs a license from SGO: the {WORKFLOWS_PAGE_LINK} explains how to get one.",
+        f"the assistant helps you install it and get a Workflows AI license on the {pageLink(CLAUDE_SOURCE, 'readme_get_started')}: the 30-day trial is free and needs no credit card. A Workflows Creator license works too.",
+        f"the assistant helps you install it. Mistika Workflows needs a Workflows AI or Workflows Creator license from SGO: the {pageLink(OPEN_AI_SOURCE, 'readme_get_started')} explains how to get one.",
     ),
     CtextReplacement(
         README,
-        "helps you get a license (the evaluation is free) and the installer for your operating system",
+        "helps you get a license (the trial is free) and the installer for your operating system",
         "gives you the installer for your operating system",
     ),
 )
@@ -119,8 +132,8 @@ OPEN_AI_ASSISTANT_NAMES = (
     ),
     CtextReplacement(
         NOTICE,
-        "Mistika Workflows plugin for Claude\n",
-        "Mistika Workflows plugin for ChatGPT and Codex\n",
+        "Workflows AI plugin for Claude\n",
+        "Workflows AI plugin for ChatGPT and Codex\n",
     ),
 )
 
@@ -197,12 +210,16 @@ OPEN_AI_GENERATIVE_FEATURES = (
     ),
 )
 
+# The links left, counted as the plugin's in ChatGPT and Codex.
+OPEN_AI_CAMPAIGN = (CtextSubstitution(f"utm_source={CLAUDE_SOURCE}&", f"utm_source={OPEN_AI_SOURCE}&"),)
+
 MISTIKA_WORKFLOWS_FOR_OPEN_AI = CpackageVariant(
     target="openai",
     plugin="mistika-workflows",
     manifest=MANIFEST,
     excludedPaths=(".claude-plugin",),
     replacements=OPEN_AI_LICENSING + OPEN_AI_ASSISTANT_NAMES + OPEN_AI_GENERATIVE_FEATURES,
+    substitutions=OPEN_AI_CAMPAIGN,
     forbiddenText=OPEN_AI_FORBIDDEN_TEXT,
     checkPackage=checkPortablePackage,
 )

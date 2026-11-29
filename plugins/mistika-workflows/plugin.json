@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mistika-workflows",
-  "version": "0.6.1",
-  "description": "Let your AI assistant handle your media tasks: transcodes and proxies, color, metadata, VFX pulls, transcription, QC, deliveries and watch folders, built and run with Mistika Workflows on your own computer.",
+  "version": "0.7.0",
+  "description": "Let your AI assistant handle your media tasks: transcodes and proxies, color, metadata, VFX pulls, transcription, QC, deliveries and watch folders, built and run on your own computer with Workflows AI, powered by Mistika Workflows.",
   "author": {
     "name": "SGO",
     "url": "https://www.sgo.es"
   },
-  "homepage": "https://www.sgo.es/mistika-workflows/",
+  "homepage": "https://www.sgo.es/workflows-ai/?utm_source=claude&utm_medium=plugin&utm_campaign=workflows_ai_plugin&utm_content=listing",
   "repository": "https://github.com/SGODeveloper/mistikaworkflows-ai-plugins",
   "license": "Apache-2.0",
   "keywords": [
@@ -34,9 +34,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Mistika Workflows",
+        "displayName": "Workflows AI",
         "shortDescription": "Automate your media tasks",
-        "longDescription": "Describe the media task you need, and the assistant builds and runs it with Mistika Workflows, SGO's node-based media automation application, on your own computer: transcodes and proxies (ProRes, DNxHR, H.264, H.265, OpenEXR, also from camera RAW), color pipelines (ACES, CDLs, 3D LUTs, Dolby Vision tone mapping), metadata reports and file management with checksums, EDL-based conforms and VFX pulls, automated QC and loudness checks, transcription, deliveries and transfers (Aspera, Signiant, MASV, FTP, AWS S3, cloud drives, Frame.io, YouTube, Vimeo), notifications, and watch folders that start a workflow when files arrive.\n\nThe media is processed locally by Mistika Workflows (only the steps that use an online service of another company send it to that service), with color management, metadata preserved and a task queue with a log for every run. You can open Mistika Workflows to watch the workflows the assistant builds, adjust them by hand and save them as templates for your team.\n\nThe plugin adds two skills: one that carries out media tasks with Mistika Workflows, and one that takes you from no Mistika Workflows to a working setup: it notices when the Mistika Workflows tools are missing, guides the installation step by step and, in Codex, connects Mistika Workflows and checks the connection itself.\n\nRequirements and limitations: Mistika Workflows 11.7 or later, installed on your computer with its own license. Its tools work in Codex on the computer where Mistika Workflows is installed: in Codex tasks of the ChatGPT desktop app and in the Codex CLI. They are not available in ChatGPT conversations (Chat and Work), on the web or on mobile, which run in the cloud; there the plugin can only help you set it up. Services and applications from other companies, such as transcription services, QC tools or cloud storage, need your own account or installation.",
+        "longDescription": "Describe the media task you need, and the assistant builds and runs it on your own computer with Workflows AI, which puts Mistika Workflows, SGO's node-based media automation application, to work for your assistant: transcodes and proxies (ProRes, DNxHR, H.264, H.265, OpenEXR, also from camera RAW), color pipelines (ACES, CDLs, 3D LUTs, Dolby Vision tone mapping), metadata reports and file management with checksums, EDL-based conforms and VFX pulls, automated QC and loudness checks, transcription, deliveries and transfers (Aspera, Signiant, MASV, FTP, AWS S3, cloud drives, Frame.io, YouTube, Vimeo), notifications, and watch folders that start a workflow when files arrive.\n\nThe media is processed locally by Mistika Workflows (only the steps that use an online service of another company send it to that service), with color management, metadata preserved and a task queue with a log for every run. The assistant can save the workflows it builds as templates for your team; with a Workflows Creator license you can also open them in Mistika Workflows to watch them and adjust them by hand.\n\nThe plugin adds two skills: one that carries out media tasks with Mistika Workflows, and one that takes you from no Mistika Workflows to a working setup: it notices when the Mistika Workflows tools are missing, guides the installation step by step and, in Codex, connects Mistika Workflows and checks the connection itself.\n\nRequirements and limitations: Mistika Workflows 11.7 or later, installed on your computer, with a Workflows AI or Workflows Creator license. Its tools work in Codex on the computer where Mistika Workflows is installed: in Codex tasks of the ChatGPT desktop app and in the Codex CLI. They are not available in ChatGPT conversations (Chat and Work), on the web or on mobile, which run in the cloud; there the plugin can only help you set it up. Services and applications from other companies, such as transcription services, QC tools or cloud storage, need your own account or installation.",
         "developerName": "SGO",
         "category": "Productivity",
         "capabilities": [
@@ -48,12 +48,12 @@
           "Automate with watch folders",
           "Install and connect Mistika Workflows"
         ],
-        "websiteURL": "https://www.sgo.es/mistika-workflows/",
+        "websiteURL": "https://www.sgo.es/workflows-ai/?utm_source=claude&utm_medium=plugin&utm_campaign=workflows_ai_plugin&utm_content=listing",
         "supportURL": "https://support.sgo.es",
         "privacyPolicyURL": "https://github.com/SGODeveloper/mistikaworkflows-ai-plugins/blob/main/PRIVACY.md",
         "termsOfServiceURL": "https://www.sgo.es/eula/",
         "defaultPrompt": [
-          "Set up Mistika Workflows on this computer.",
+          "Set up Workflows AI on this computer.",
           "Transcode every .mov in this folder to ProRes 422 HQ.",
           "Make H.264 proxies of today's footage and email me when they are done."
         ],

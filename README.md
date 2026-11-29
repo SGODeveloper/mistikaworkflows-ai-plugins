@@ -1,12 +1,12 @@
 # SGO plugins for AI assistants
 
-Put SGO tools to work for you, straight from a conversation with Claude or ChatGPT. Start with Mistika Workflows: describe the media task you need, such as a transcode, proxies, a metadata report or a delivery, and your assistant builds and runs it on your own computer.
+Put SGO tools to work for you, straight from a conversation with Claude or ChatGPT. Start with Workflows AI: describe the media task you need, such as a transcode, proxies, a metadata report or a delivery, and your assistant builds and runs it on your own computer.
 
 ## Plugins
 
 | Plugin | What it does |
 | --- | --- |
-| [`mistika-workflows`](plugins/mistika-workflows) | Let your AI assistant handle your media tasks: transcodes and proxies, color, metadata, VFX pulls, transcription, QC, deliveries and watch folders, built and run with Mistika Workflows on your own computer. |
+| [`mistika-workflows`](plugins/mistika-workflows) | Let your AI assistant handle your media tasks: transcodes and proxies, color, metadata, VFX pulls, transcription, QC, deliveries and watch folders, built and run on your own computer with Workflows AI, powered by Mistika Workflows. |
 
 ## Install
 
@@ -46,7 +46,7 @@ The Mistika Workflows tools work in Codex tasks of the ChatGPT desktop app and i
   - `assets/`, `README.md`, `LICENSE` and `NOTICE`.
 - `PRIVACY.md`: the privacy policy of the plugins, linked from the ChatGPT listing.
 - `scripts/checkManifests.py` (with `scripts/checkReport.py`): the release check.
-- `scripts/buildPackages.py` (with `packageVariants.py`, `packageVariant.py`, `textReplacement.py` and `forbiddenText.py` in `scripts/`): builds the package for the OpenAI plugin directory in `dist/`, which git ignores.
+- `scripts/buildPackages.py` (with `packageVariants.py`, `packageVariant.py`, `textReplacement.py`, `textSubstitution.py` and `forbiddenText.py` in `scripts/`): builds the package for the OpenAI plugin directory in `dist/`, which git ignores.
 
 ## Releasing a new version
 
@@ -57,7 +57,7 @@ The Mistika Workflows tools work in Codex tasks of the ChatGPT desktop app and i
 
 ### The package for the OpenAI plugin directory
 
-The Claude directory and this marketplace use the plugin folder as it is. The OpenAI plugin directory gets a package built from it, because its guidelines differ: `scripts/packageVariants.py` replaces the passages about the free evaluation and the plans page with neutral text that points to the Mistika Workflows page, because its guidelines do not allow advertising free trials or linking to plans or checkout pages; removes the names of other AI assistants from the skill descriptions and the introduction of the README, which its review flags; adapts the features of Mistika Workflows that the plugin describes to the ones that directory lists; and leaves `.claude-plugin/` out. The build checks the package with the same rules as `checkManifests.py` and fails when one of those passages changes in the plugin, or when text that the OpenAI guidelines do not allow is left in the package; update `scripts/packageVariants.py` then.
+The Claude directory and this marketplace use the plugin folder as it is. The OpenAI plugin directory gets a package built from it, because its guidelines differ: `scripts/packageVariants.py` replaces the passages about the free evaluation and the plans page with neutral text that points to the Workflows AI page, and counts its links to sgo.es as ChatGPT's instead of Claude's (`utm_source`), because its guidelines do not allow advertising free trials or linking to plans or checkout pages; removes the names of other AI assistants from the skill descriptions and the introduction of the README, which its review flags; adapts the features of Mistika Workflows that the plugin describes to the ones that directory lists; and leaves `.claude-plugin/` out. The build checks the package with the same rules as `checkManifests.py` and fails when one of those passages changes in the plugin, or when text that the OpenAI guidelines do not allow is left in the package; update `scripts/packageVariants.py` then.
 
 ## Privacy
 

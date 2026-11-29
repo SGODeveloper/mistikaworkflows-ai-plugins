@@ -1,6 +1,6 @@
-# Mistika Workflows plugin
+# Workflows AI plugin
 
-**Let your AI assistant handle your media tasks.** Transcodes and proxies, color pipelines, metadata reports, VFX pulls, transcription, quality checks, deliveries and watch folders: describe what you need, and Claude or ChatGPT builds and runs it with [Mistika Workflows](https://www.sgo.es/mistika-workflows/), SGO's media automation software, on your own computer.
+**Let your AI assistant handle your media tasks.** Transcodes and proxies, color pipelines, metadata reports, VFX pulls, transcription, quality checks, deliveries and watch folders: describe what you need, and Claude or ChatGPT builds and runs it on your own computer with [Workflows AI](https://www.sgo.es/workflows-ai/?utm_source=claude&utm_medium=plugin&utm_campaign=workflows_ai_plugin&utm_content=readme_intro), which puts Mistika Workflows, SGO's media automation software, to work for your assistant.
 
 ## What you can ask for
 
@@ -21,7 +21,7 @@ The assistant picks the right nodes, connects them, checks that the workflow is 
 
 - **Production-quality processing.** ProRes on Windows, macOS and Linux, DNxHD and DNxHR, XAVC, XDCAM, GPU-accelerated H.264 and H.265, OpenEXR and DPX, from camera RAW too (ARRI, RED, Sony, Canon, Blackmagic RAW, ProRes RAW), with color management and metadata preserved.
 - **Your media is processed on your computer.** The files are processed locally by Mistika Workflows; the assistant works with the workflow, the file names and the results. Only the steps that use an online service of another company, such as transcription, cloud storage, transfers or review platforms, send your media to that service, and the assistant asks you first unless you named the service.
-- **Nothing hidden.** Open Mistika Workflows to watch the workflows the assistant builds, adjust them by hand and reuse them. Every run goes through the task queue, with its log.
+- **Nothing hidden.** Every run goes through the task queue, with its log, and the workflows the assistant builds can be saved and reused. With a Workflows Creator license you can also open them in Mistika Workflows to watch them and adjust them by hand.
 - **More than transcoding.** More than 200 nodes:
   - **Color**: ACES (2.0 included), CDLs, 3D LUTs, CLF and Dolby Vision tone mapping.
   - **Editorial and VFX**: EDL-driven conforms and VFX pulls, reference movies, OpenTimelineIO timelines and ShotGrid publishing.
@@ -38,12 +38,12 @@ Services and applications from other companies, such as Amberscript, QC tools, c
 ## Get started
 
 1. Install this plugin.
-2. Ask your assistant: "Set up Mistika Workflows." If you do not have it yet, the assistant helps you install it and get a license on the [Workflows Creator plans page](https://www.sgo.es/workflows-creator-plans/): the 30-day evaluation is free, includes every feature and needs no credit card.
+2. Ask your assistant: "Set up Workflows AI." If you do not have Mistika Workflows yet, the assistant helps you install it and get a Workflows AI license on the [Workflows AI page](https://www.sgo.es/workflows-ai/?utm_source=claude&utm_medium=plugin&utm_campaign=workflows_ai_plugin&utm_content=readme_get_started): the 30-day trial is free and needs no credit card. A Workflows Creator license works too.
 3. Restart the app and ask for your first task.
 
 Mistika Workflows does not need to be open: if it is closed, the assistant starts it, with its window or in the background.
 
-Requirements: Mistika Workflows 11.7 or later. The Mistika Workflows tools work in the apps that run on your computer and connect to local MCP servers:
+Requirements: Mistika Workflows 11.7 or later, with a Workflows AI or Workflows Creator license. The Mistika Workflows tools work in the apps that run on your computer and connect to local MCP servers:
 
 - Claude Desktop (chat and Cowork) on Windows and macOS, and Claude Code on Windows, macOS and Linux.
 - Codex: tasks in the ChatGPT desktop app, the Codex CLI and the IDE extension.
@@ -55,7 +55,7 @@ They are not available in ChatGPT conversations (Chat and Work, also in the desk
 Mistika Workflows 11.7 and later include an MCP server, `workflowsMcpServer`. The Mistika Workflows installer installs it and connects it to the AI apps it finds on the computer, such as Claude Desktop and the ChatGPT desktop app. This plugin adds two skills:
 
 - **`media-tasks`**: when you ask for a media task, such as a transcode, proxies, a metadata report, a color pipeline, a VFX pull, transcription, a quality check, a delivery or a watch folder, the assistant does it with Mistika Workflows. If Mistika Workflows is not connected yet, the assistant tells you what it takes and sets it up with you. It also answers what Mistika Workflows can do.
-- **`get-started`**: takes you from no Mistika Workflows to a working setup, step by step. The assistant checks whether it is installed and connected, helps you get a license (the evaluation is free) and the installer for your operating system, connects an existing installation to your app, and troubleshoots a connection that fails.
+- **`get-started`**: takes you from no Mistika Workflows to a working setup, step by step. The assistant checks whether it is installed and connected, helps you get a license (the trial is free) and the installer for your operating system, connects an existing installation to your app, and troubleshoots a connection that fails.
 
 ## What this plugin runs, sends and fetches
 
@@ -75,7 +75,7 @@ This plugin collects no data: see the [privacy policy of the SGO plugins](https:
 
 ## Support
 
-Visit [SGO support](https://support.sgo.es) or the [Mistika Workflows page](https://www.sgo.es/mistika-workflows/).
+Visit [SGO support](https://support.sgo.es) or the [Workflows AI page](https://www.sgo.es/workflows-ai/?utm_source=claude&utm_medium=plugin&utm_campaign=workflows_ai_plugin&utm_content=readme_support).
 
 ## License
 

@@ -1,13 +1,13 @@
 {
   "name": "mistika-workflows",
-  "displayName": "Mistika Workflows",
-  "version": "0.6.1",
-  "description": "Let Claude handle your media tasks: transcodes and proxies, color, metadata, VFX pulls, transcription, QC, deliveries and watch folders, built and run with Mistika Workflows on your own computer.",
+  "displayName": "Workflows AI",
+  "version": "0.7.0",
+  "description": "Let Claude handle your media tasks: transcodes and proxies, color, metadata, VFX pulls, transcription, QC, deliveries and watch folders, built and run on your own computer with Workflows AI, powered by Mistika Workflows.",
   "author": {
     "name": "SGO",
     "url": "https://www.sgo.es"
   },
-  "homepage": "https://www.sgo.es/mistika-workflows/",
+  "homepage": "https://www.sgo.es/workflows-ai/?utm_source=claude&utm_medium=plugin&utm_campaign=workflows_ai_plugin&utm_content=listing",
   "repository": "https://github.com/SGODeveloper/mistikaworkflows-ai-plugins",
   "license": "Apache-2.0",
   "icon": "./assets/logo.png",
