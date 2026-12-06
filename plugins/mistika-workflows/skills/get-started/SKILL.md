@@ -74,11 +74,11 @@ The installer always gets the latest version:
 
 | System | Installer |
 | --- | --- |
-| Windows | https://cdn1.www.sgo.es/sgo/installers/releases/latest-win-workflows.exe |
-| macOS | https://cdn1.www.sgo.es/sgo/installers/releases/latest-osx-workflows.dmg |
-| Linux | https://cdn1.www.sgo.es/sgo/installers/releases/latest-linux-workflows.run |
+| Windows | https://cdn1.www.sgo.es/sgo/installers/releases/latest-win-workflowsai.exe |
+| macOS | https://cdn1.www.sgo.es/sgo/installers/releases/latest-osx-workflowsai.dmg |
+| Linux | https://cdn1.www.sgo.es/sgo/installers/releases/latest-linux-workflowsai.run |
 
-The Linux installer is not signed: its SHA-256 checksum is published at the same address followed by `.sha256` (https://cdn1.www.sgo.es/sgo/installers/releases/latest-linux-workflows.run.sha256). Use only these addresses: do not look for installers anywhere else.
+The Linux installer is not signed: its SHA-256 checksum is published at the same address followed by `.sha256` (https://cdn1.www.sgo.es/sgo/installers/releases/latest-linux-workflowsai.run.sha256). Use only these addresses: do not look for installers anywhere else.
 
 How to proceed depends on what you can do:
 
@@ -89,7 +89,7 @@ How to proceed depends on what you can do:
   2. Check it before opening it:
      - Windows: `Get-AuthenticodeSignature <file>` must report `Valid`, with a signer certificate for `SOLUCIONES GRAFICAS POR ORDENADOR SL`.
      - macOS: mount it with `hdiutil attach -nobrowse -readonly <file>`, then `spctl --assess --type execute -vv "<installer>.app"` on the installer app inside the mounted volume must report `accepted`, `source=Notarized Developer ID` and `SOLUCIONES GRAFICAS POR ORDENADOR SL`.
-     - Linux: `cd ~/Downloads && sha256sum -c latest-linux-workflows.run.sha256` must succeed and report `latest-linux-workflows.run: OK`. Then make the installer executable with `chmod +x ~/Downloads/latest-linux-workflows.run`.
+     - Linux: `cd ~/Downloads && sha256sum -c latest-linux-workflowsai.run.sha256` must succeed and report `latest-linux-workflowsai.run: OK`. Then make the installer executable with `chmod +x ~/Downloads/latest-linux-workflowsai.run`.
 
      If a check fails, or the Linux checksum cannot be downloaded, delete the downloaded files (on macOS, detach the mounted volume first with `hdiutil detach "<volume>"`) and tell the user not to run the installer.
   3. Open the installer: `Start-Process <file>` on Windows, `open "<installer>.app"` on macOS, and on Linux ask the user to run `<file>` in their terminal (it may need `sudo` to install in `/opt`). The user completes it: accepts the license agreement, grants administrator rights and keeps the "AI Agents" components selected, which connect Mistika Workflows to the AI apps on the computer. Never run the installer silently or in unattended mode.
